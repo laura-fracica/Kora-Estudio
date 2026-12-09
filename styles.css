@@ -2,7 +2,7 @@
    KORA ESTUDIO · styles.css  (versión 4: layout tipo mockup)
    Tailwind maneja el layout (grid, flex, espacios, responsive) en el HTML.
    Aquí vive lo que se repite: tokens, navegación (barra lateral en móvil /
-   barra superior en escritorio), botones, tarjetas, footer, modal, etc.
+   barra superior en escritorio), botones, tarjetas, footer, etc.
    ===================================================================== */
 
 /* ---------- 1. TOKENS (paleta del mockup: terracota + crema + café oscuro) ----------
@@ -46,12 +46,10 @@ p { max-width: 62ch; }
   transition: background .2s, color .2s;
 }
 .nav-link:hover { background: rgb(255 255 255 / .1); }
-.nav-link[aria-current="true"] { background: var(--terracota); color: #fff; }   /* lo marca el JS */
 @media (min-width: 768px) {
   .nav-link { flex-direction: row; gap: .4rem; padding: .5rem .9rem; font-size: .9rem; color: var(--tinta); border-radius: 0; border-bottom: 2px solid transparent; }
   .nav-link:hover { background: none; color: var(--terracota); }
-  .nav-link[aria-current="true"] { background: none; color: var(--terracota); border-bottom-color: var(--terracota); }
-}
+  }
 
 /* ---------- 4. BOTONES ---------- */
 .btn {
@@ -103,7 +101,8 @@ p { max-width: 62ch; }
 }
 .campo::placeholder { color: rgb(255 255 255 / .55); }
 .campo:focus { outline: 2px solid #E39A78; outline-offset: 2px; }
-.campo[aria-invalid="true"] { border-color: #ff9c8f; }
+/* Campo inválido (solo después de que la persona escribió algo) */
+.campo:user-invalid { border-color: #ff9c8f; }
 
 /* ---------- 8. WHATSAPP FLOTANTE ---------- */
 .wa {
@@ -114,10 +113,6 @@ p { max-width: 62ch; }
 }
 .wa:hover { transform: scale(1.06); }
 
-/* ---------- 9. MODAL (<dialog>) ---------- */
-dialog.modal { border: 0; padding: 0; border-radius: 1rem; width: min(92vw, 38rem); overflow: hidden; color: var(--tinta); }
-dialog.modal::backdrop { background: rgb(39 34 32 / .65); backdrop-filter: blur(3px); }
-
 /* ---------- 10. ACCESIBILIDAD ---------- */
 :focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; }
 .pie :focus-visible, header :focus-visible { outline-color: #E39A78; }
@@ -126,3 +121,12 @@ dialog.modal::backdrop { background: rgb(39 34 32 / .65); backdrop-filter: blur(
   .entrada { animation: none; }
   .btn:hover, .wa:hover { transform: none; }
 }
+
+/* ---------- 11. COLORES DE MARCA COMO CLASES ----------
+   Antes venían de tailwind.config (JavaScript). Ahora son clases normales de CSS,
+   así la página no necesita ningún script propio. Se usan igual: bg-terracota, text-suave... */
+.bg-terracota   { background-color: var(--terracota); }
+.bg-suelo       { background-color: var(--suelo); }
+.bg-arena       { background-color: var(--arena); }
+.text-terracota { color: var(--terracota); }
+.text-suave     { color: var(--suave); }
