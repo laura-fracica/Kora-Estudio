@@ -1,204 +1,376 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kora Estudio</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <!-- Fuentes: iconos Material Symbols + Fraunces (títulos) + Plus Jakarta Sans (texto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind por CDN (para desarrollo; en producción usa Tailwind CLI) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Colores y fuentes de la marca → clases como bg-terracota, text-suave, font-display
+        tailwind.config = { theme: { extend: {
+            colors: { crema:'#F4EEE5', arena:'#EDE3D6', tinta:'#2B2420', suave:'#6B5E55', terracota:'#A9502E', suelo:'#272220', salvia:'#DCE6D6' },
+            fontFamily: { display:['Fraunces','serif'], sans:['Plus Jakarta Sans','sans-serif'] }
+        } } }
+    </script>
+
+    <!-- Tu CSS: tokens, navegación, botones, tarjetas, footer, modal -->
     <link rel="stylesheet" href="styles.css">
 </head>
 
-
 <body>
+
+    <!-- =============== NAVEGACIÓN ===============
+         MÓVIL: barra lateral oscura fija a la izquierda (logo arriba + iconos con texto).
+         ESCRITORIO (md+): barra superior blanca fija con logo a la izquierda y enlaces a la derecha. -->
+    <header class="fixed inset-y-0 left-0 z-50 w-[4.5rem] bg-suelo text-white overflow-y-auto
+                   md:sticky md:inset-auto md:top-0 md:w-full md:bg-white/95 md:text-tinta md:backdrop-blur md:overflow-visible md:shadow-sm">
+        <div class="mx-auto max-w-6xl flex flex-col items-center gap-5 py-4 px-1 md:flex-row md:justify-between md:gap-0 md:px-5 md:py-0 md:h-[4.5rem]">
+
+            <!-- Logo: cuadrito terracota con icono + nombre -->
+            <a href="#inicio" class="flex flex-col items-center gap-1 md:flex-row md:gap-3">
+                <span class="grid place-items-center w-10 h-10 rounded-lg bg-terracota text-white"><span class="material-symbols-outlined">architecture</span></span>
+                <span class="font-display font-bold text-[11px] leading-tight text-center md:text-xl">Kora<br class="md:hidden"> Estudio</span>
+            </a>
+
+            <nav class="w-full md:w-auto" aria-label="Principal">
+                <ul class="flex flex-col gap-1 md:flex-row md:gap-1">
+                    <li><a class="nav-link" href="#inicio"><span class="material-symbols-outlined">home</span>Inicio</a></li>
+                    <li><a class="nav-link" href="#espacio"><span class="material-symbols-outlined">space_dashboard</span>Espacios</a></li>
+                    <li><a class="nav-link" href="#nosotros"><span class="material-symbols-outlined">emoji_people</span>Nosotros</a></li>
+                    <li><a class="nav-link" href="#proyectos"><span class="material-symbols-outlined">grid_view</span>Proyectos</a></li>
+                    <li><a class="nav-link" href="#testimonios"><span class="material-symbols-outlined">star</span>Testimonios</a></li>
+                    <li><a class="nav-link" href="#contacto"><span class="material-symbols-outlined">mail</span>Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- En móvil dejamos espacio a la izquierda para la barra lateral (pl-[4.5rem]) -->
+    <div class="pl-[4.5rem] md:pl-0">
     <main>
 
-            <h1>Kora Estudio</h1>
-            <strong>Transformando casas, multiplicando en cada espacio</strong>
-            <img src="img/navar.avif" alt="casa inicio" width="600" height="350">
+        <!-- =============== HERO ===============
+             Foto de fondo + velo crema a la izquierda + texto encima. -->
+        <section id="inicio" class="mx-auto max-w-6xl md:px-5 md:pt-6">
+            <div class="relative overflow-hidden md:rounded-3xl min-h-[460px] md:min-h-[440px] flex items-center">
+                <img class="absolute inset-0 w-full h-full object-cover object-right" src="img/navar.avif" alt="Casa moderna remodelada con grandes ventanales" width="600" height="350">
+                <div class="hero-velo absolute inset-0" aria-hidden="true"></div>
 
+                <div class="relative z-10 px-6 md:px-14 py-14 max-w-xl">
+                    <p class="eyebrow entrada">Arquitectura interior y reforma integral</p>
+                    <h1 class="entrada retraso-1 mt-3 text-5xl md:text-7xl font-bold">Kora Estudio</h1>
+                    <strong class="entrada retraso-2 block mt-3 text-lg md:text-xl font-semibold">Transformando casas, multiplicando en cada espacio</strong>
+                    <p class="entrada retraso-2 mt-4 text-suave">Un estudio especializado en remodelación residencial y asesoría estratégica de manejo de espacios para ganar luz natural, orden y amplitud en tu hogar.</p>
+                    <a href="#proyectos" class="btn entrada retraso-3 mt-7">Descubre más</a>
+                </div>
+            </div>
+        </section>
 
-        <nav>
-            <ul>
-                <li><span class="material-symbols-outlined">home</span>Inicio</li>
-                <li><span class="material-symbols-outlined">space_dashboard</span>Espacio</li>
-                <li><span class="material-symbols-outlined">emoji_people</span>Nosotros</li>
-                <li><span class="material-symbols-outlined">background_dot_small</span>Proyectos</li>
-                <li><span class="material-symbols-outlined">star</span>Testimonios</li>
-                <li><span class="material-symbols-outlined">mail</span>Contacto</li>
-            </ul>
-        </nav>
-        <p>Un estudio especializado en remodelacion residencial y asesoria estrategica demanejo de espacios para ganar luz natural, orden y amplitud en tu hogar.</p>
+        <!-- =============== SERVICIOS ===============
+             4 tarjetas que se montan un poco sobre el hero (-mt). Icono a la izquierda en móvil, centrado en escritorio. -->
+        <section id="espacio" class="relative z-10 mx-auto max-w-6xl px-5 -mt-10">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="tarjeta p-5 flex lg:flex-col items-center lg:text-center gap-4">
+                    <span class="icono-circulo"><span class="material-symbols-outlined">space_dashboard_2</span></span>
+                    <div><h3 class="text-lg font-bold">Manejo de espacios</h3><p class="mt-1 text-sm text-suave">Redistribuimos muros y flujos para aprovechar cada metro cuadrado útil.</p></div>
+                </div>
+                <div class="tarjeta p-5 flex lg:flex-col items-center lg:text-center gap-4">
+                    <span class="icono-circulo"><span class="material-symbols-outlined">garage_home</span></span>
+                    <div><h3 class="text-lg font-bold">Reforma integral</h3><p class="mt-1 text-sm text-suave">Renovamos cocinas, baños y zonas sociales con obra limpia y controlada.</p></div>
+                </div>
+                <div class="tarjeta p-5 flex lg:flex-col items-center lg:text-center gap-4">
+                    <span class="icono-circulo"><span class="material-symbols-outlined">chair</span></span>
+                    <div><h3 class="text-lg font-bold">Mobiliario a medida</h3><p class="mt-1 text-sm text-suave">Diseñamos carpintería inteligente y almacenamiento oculto integrado.</p></div>
+                </div>
+                <div class="tarjeta p-5 flex lg:flex-col items-center lg:text-center gap-4">
+                    <span class="icono-circulo"><span class="material-symbols-outlined">light_group</span></span>
+                    <div><h3 class="text-lg font-bold">Luz y materiales</h3><p class="mt-1 text-sm text-suave">Seleccionamos maderas, piedras e iluminación cálida de alta durabilidad.</p></div>
+                </div>
+            </div>
+        </section>
 
-        <button>Descubre mas</button>
+        <!-- =============== NOSOTROS ===============
+             Texto + cifras a la izquierda, foto grande a la derecha. -->
+        <section id="nosotros" class="mx-auto max-w-6xl px-5 py-20 grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold">¿Qué es Kora Estudio?</h2>
+                <p class="mt-4 text-suave">Somos un taller de arquitectura interior pensado para acompañar a las familias en la renovación de sus viviendas, eliminando rincones perdidos y creando ambientes funcionales, cálidos y atemporales mediante diseño consciente.</p>
+                <div class="mt-6 flex gap-3">
+                    <div class="cifra"><strong class="contador font-display text-2xl text-terracota" data-meta="140" data-prefijo="+">+140</strong><p class="text-xs text-suave">Casas remodeladas</p></div>
+                    <div class="cifra"><strong class="contador font-display text-2xl text-terracota" data-meta="35" data-prefijo="+" data-sufijo="%">+35%</strong><p class="text-xs text-suave">Amplitud ganada</p></div>
+                </div>
+                <a href="#testimonios" class="btn mt-7">Conoce nuestra historia</a>
+            </div>
+            <img class="w-full aspect-[16/10] object-cover rounded-2xl shadow-lg" src="img/kora.avif" alt="Sala moderna diseñada por Kora Estudio" width="400" height="200">
+        </section>
+
+        <!-- =============== PROYECTOS ===============
+             Título centrado + 4 tarjetas horizontales (2x2). "Ver proyecto" abre una ventana con el detalle. -->
+        <section id="proyectos" class="mx-auto max-w-6xl px-5 pb-20">
+            <div class="text-center mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold">Proyectos que inspiran</h2>
+                <p class="mt-2 text-suave mx-auto">Una muestra de los hogares que hemos transformado junto a sus familias.</p>
+            </div>
+
+            <div class="mt-10 grid md:grid-cols-2 gap-5">
+                <article class="tarjeta proyecto">
+                    <img src="img/cocinayzona.avif" alt="Cocina abierta con isla y comedor" width="300" height="200">
+                    <div class="p-5 flex flex-col justify-center gap-1">
+                        <p class="p-meta eyebrow">Cocina y zona social · 95 m<sup>2</sup></p>
+                        <strong class="p-titulo font-display text-xl">Casa roble abierto</strong>
+                        <p class="p-desc text-sm text-suave">Integración de cocina cerrada al comedor principal con isla multifuncional.</p>
+                        <button class="btn-link mt-2 self-start" data-abrir>Ver proyecto →</button>
+                    </div>
+                </article>
+                <article class="tarjeta proyecto">
+                    <img src="img/optimizacion.avif" alt="Apartamento loft con paneles corredizos" width="300" height="200">
+                    <div class="p-5 flex flex-col justify-center gap-1">
+                        <p class="p-meta eyebrow">Optimización total · 58 m<sup>2</sup></p>
+                        <strong class="p-titulo font-display text-xl">Apartamento Loft 84</strong>
+                        <p class="p-desc text-sm text-suave">Redistribución inteligente con paneles corredizos y estudio oculto.</p>
+                        <button class="btn-link mt-2 self-start" data-abrir>Ver proyecto →</button>
+                    </div>
+                </article>
+                <article class="tarjeta proyecto">
+                    <img src="img/reforma.avif" alt="Residencia con lucernarios y biblioteca" width="300" height="200">
+                    <div class="p-5 flex flex-col justify-center gap-1">
+                        <p class="p-meta eyebrow">Reforma estructural · 130 m<sup>2</sup></p>
+                        <strong class="p-titulo font-display text-xl">Residencia Terracota</strong>
+                        <p class="p-desc text-sm text-suave">Apertura de lucernarios, pisos en roble natural y biblioteca de piso a techo.</p>
+                        <button class="btn-link mt-2 self-start" data-abrir>Ver proyecto →</button>
+                    </div>
+                </article>
+                <article class="tarjeta proyecto">
+                    <img src="img/exterior.avif" alt="Salón conectado al jardín con pérgola" width="300" height="200">
+                    <div class="p-5 flex flex-col justify-center gap-1">
+                        <p class="p-meta eyebrow">Exterior e interior · 110 m<sup>2</sup></p>
+                        <strong class="p-titulo font-display text-xl">Villa Patio de Luz</strong>
+                        <p class="p-desc text-sm text-suave">Conexión fluida entre el salón familiar y el jardín mediante pérgola bioclimática.</p>
+                        <button class="btn-link mt-2 self-start" data-abrir>Ver proyecto →</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =============== SOLUCIONES ===============
+             Banda de fondo arena con 3 tarjetas: foto, etiqueta verde, título y texto. -->
+        <section id="soluciones" class="bg-arena">
+            <div class="mx-auto max-w-6xl px-5 py-20">
+                <div class="text-center mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold">Soluciones de manejo espacial</h2>
+                    <p class="mt-2 text-suave mx-auto">Estrategias de diseño interior aplicadas según las necesidades de cada habitación.</p>
+                </div>
+                <div class="mt-10 grid md:grid-cols-3 gap-5">
+                    <article class="tarjeta solucion overflow-hidden pb-6">
+                        <img src="img/manejoesp.avif" alt="Almacenamiento integrado en muro" width="300" height="200">
+                        <span class="etiqueta">Orden y armonía</span>
+                        <h3 class="px-6 mt-3 text-xl font-bold">Almacenamiento invisible</h3>
+                        <p class="px-6 mt-1 text-sm text-suave">Aprovechamos muros perimetrales y bajos de escalera con módulos continuos sin tiradores.</p>
+                    </article>
+                    <article class="tarjeta solucion overflow-hidden pb-6">
+                        <img src="img/amplitud.avif" alt="Sala amplia con espejos e iluminación indirecta" width="300" height="200">
+                        <span class="etiqueta">Confort visual</span>
+                        <h3 class="px-6 mt-3 text-xl font-bold">Amplitud e iluminación</h3>
+                        <p class="px-6 mt-1 text-sm text-suave">Multiplicamos la percepción de altura y claridad con espejos arquitectónicos y luz indirecta.</p>
+                    </article>
+                    <article class="tarjeta solucion overflow-hidden pb-6">
+                        <img src="img/hibridos.avif" alt="Espacio que sirve de oficina y descanso" width="300" height="200">
+                        <span class="etiqueta">Versatilidad</span>
+                        <h3 class="px-6 mt-3 text-xl font-bold">Ambientes híbridos</h3>
+                        <p class="px-6 mt-1 text-sm text-suave">Diseñamos zonas capaces de adaptarse entre el trabajo en casa y el descanso familiar.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============== TESTIMONIO + LLAMADO A LA ACCIÓN =============== -->
+        <section id="testimonios" class="mx-auto max-w-6xl px-5 pt-20">
+            <h2 class="text-3xl md:text-4xl font-bold">Lo que dicen nuestros clientes</h2>
+            <figure class="mt-8 flex flex-col sm:flex-row gap-5 items-start">
+                <span class="grid place-items-center w-16 h-16 flex-none rounded-full bg-terracota text-white font-display text-xl font-bold" aria-hidden="true">MF</span>
+                <blockquote>
+                    <p class="text-lg max-w-3xl">“Kora Estudio nos permitió duplicar el almacenamiento de nuestro apartamento y ganar una cocina luminosa donde hoy compartimos todos los días en familia.”</p>
+                    <figcaption class="mt-3 text-sm"><strong>María Fernanda López</strong> · <span class="text-suave">Reforma Casa Cedros</span></figcaption>
+                </blockquote>
+            </figure>
+        </section>
+
+        <section class="mx-auto max-w-6xl px-5 py-12 pb-20">
+            <div class="rounded-2xl bg-terracota text-white px-6 md:px-10 py-8 flex flex-col md:flex-row md:items-center gap-6 shadow-lg">
+                <span class="grid place-items-center w-14 h-14 flex-none rounded-xl bg-white/15"><span class="material-symbols-outlined text-3xl">bookmark_check</span></span>
+                <div class="flex-1">
+                    <strong class="block font-display text-2xl">¿Listo para rediseñar y transformar tu casa?</strong>
+                    <p class="mt-1 text-white/85 text-sm">Agenda hoy tu asesoría espacial y descubre todo el potencial que tiene tu vivienda.</p>
+                </div>
+                <a href="#contacto" class="btn btn-blanco">Agendar asesoría</a>
+            </div>
+        </section>
     </main>
 
-    <section>
-        <span class="material-symbols-outlined">space_dashboard_2</span>
-        <h3>Manejo de espacios</h3>
-        <p>Redistribuimos muros y flujos para aprovechar cada metro cuadrado util.</p>
-    </section>
+    <!-- =============== FOOTER (oscuro) ===============
+         Columna 1: marca y datos · Columna 2: enlaces · Columna 3: formulario · Barra inferior con copyright. -->
+    <footer id="contacto" class="pie">
+        <div class="mx-auto max-w-6xl px-5 pt-14 pb-8">
+            <div class="grid lg:grid-cols-[1.1fr_1fr_1.2fr] gap-10">
 
-    <section>
-        <span class="material-symbols-outlined">garage_home</span>
-        <h3>Reforma integral</h3>
-        <p>Renovamos cocinas, baños y zonas sociales con obra limpia y controlada.</p>
-    </section>
+                <section>
+                    <h2 class="flex items-center gap-3 text-2xl font-bold">
+                        <span class="grid place-items-center w-10 h-10 rounded-lg bg-terracota"><span class="material-symbols-outlined">architecture</span></span>Kora Estudio
+                    </h2>
+                    <p class="mt-4 text-sm text-white/70">Especialistas en remodelación residencial, redistribución arquitectónica y asesoría personalizada en manejo de espacios interiores.</p>
+                    <ul class="mt-5 space-y-3 text-sm text-white/80">
+                        <li class="flex gap-3"><span class="material-symbols-outlined text-[#E39A78]">location_on</span>Calle 85 # 14–28, Estudio 302 · Bogotá</li>
+                        <li class="flex gap-3"><span class="material-symbols-outlined text-[#E39A78]">call</span>+57 (601) 482 9100 · +57 315 840 2219</li>
+                        <li class="flex gap-3"><span class="material-symbols-outlined text-[#E39A78]">schedule</span>Lunes a Sábado: 8:30 a.m. – 6:00 p.m.</li>
+                    </ul>
+                </section>
 
-    <section>
-        <span class="material-symbols-outlined">chair</span>
-        <h3>Mobiliario a medida</h3>
-        <p>Diseñamos carpinteria inteligente y almacenamiento oculto integrado.</p>
-    </section>
+                <section>
+                    <h3 class="eyebrow">Explorar estudio</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-white/70">
+                        <li><a href="#inicio">Inicio y propuesta</a></li>
+                        <li><a href="#espacio">Asesoría de espacios</a></li>
+                        <li><a href="#soluciones">Nuestra metodología</a></li>
+                        <li><a href="#proyectos">Portafolio de obras</a></li>
+                        <li><a href="#testimonios">Experiencias reales</a></li>
+                    </ul>
+                    <h3 class="eyebrow mt-7">Especialidades</h3>
+                    <ul class="mt-3 space-y-2 text-sm text-white/70">
+                        <li>Cocinas abiertas e islas</li>
+                        <li>Carpintería arquitectónica</li>
+                        <li>Optimización de apartamentos</li>
+                    </ul>
+                </section>
 
-    <section>
-        <span class="material-symbols-outlined">light_group</span>
-        <h3>Luz y materiales</h3>
-        <p>Selleccionamos maderas, piedras e iluminacion calida de alta durabilidad.</p>
-    </section>
+                <!-- Formulario: nombre y correo en una fila, área abajo -->
+                <form id="form-contacto" novalidate>
+                    <h3 class="eyebrow">Contáctenos</h3>
+                    <p class="mt-3 text-sm text-white/70">Déjanos tus datos y el área que deseas renovar para enviarte una propuesta inicial.</p>
+                    <div class="mt-4 grid sm:grid-cols-2 gap-3">
+                        <label class="sr-only" for="nombre">Nombre</label>
+                        <input class="campo" id="nombre" name="nombre" type="text" placeholder="Carlos Mendoza" autocomplete="name">
+                        <label class="sr-only" for="correo">Correo electrónico</label>
+                        <input class="campo" id="correo" name="correo" type="email" placeholder="carlos.hogar@gmail.com" autocomplete="email">
+                        <label class="sr-only" for="area">Área a renovar</label>
+                        <input class="campo sm:col-span-2" id="area" name="area" type="text" placeholder="Quiero una remodelación de ...">
+                    </div>
+                    <button class="btn w-full mt-3" type="submit"><span class="material-symbols-outlined">send</span>Enviar solicitud</button>
+                    <p id="form-msg" role="status" class="mt-2 text-sm min-h-5"></p>
+                </form>
+            </div>
 
-    <section>
-        <article>
-            <img src="img/kora.avif" alt="que es kora estudio" width="400" height="200">
-                 <h2>¿Que es Kora Estudio?</h2>
-            <p>Somos un taller de arquitectura interior pensado para acompañar a las familias en la renovacion de sus viviendas, eliminando rincones perdidos y creando ambientes funcionales, calidos y atemporales mediante diseño consciente.</p>
-     </article>
-        <div>
-            <strong>+140</strong>
-            <p>Casas remodeladas.</p>
+            <!-- Barra inferior -->
+            <div class="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-white/60">
+                <ul class="flex flex-wrap gap-x-5 gap-y-1">
+                    <li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#testimonios">Testimonios</a></li><li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <p>© 2026 Kora Estudio — Remodelación y Manejo de Espacios. Todos los derechos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" aria-label="Sitio web"><span class="material-symbols-outlined">language</span></a>
+                    <a href="#" aria-label="Instagram"><span class="material-symbols-outlined">photo_camera</span></a>
+                    <a href="#" aria-label="Video"><span class="material-symbols-outlined">smart_display</span></a>
+                </div>
+            </div>
         </div>
-
-        <div>
-            <strong>+35%</strong>
-            <p>Amplitud ganada.</p>
-        </div>
-        <button>Conoce nuestra historia</button>
-    </section>
-
-    <section>
-        <h2>Proyectos que inspiran</h2>
-        <p>Una muestra de los hogares que hemos transformado junto a sus familias</p>
-
-        <article>
-            <p>COCINA Y ZONA SOCIAL · 95 M<sup>2</sup></p>
-            <img src="img/cocinayzona.avif" alt="" width="300" height="200">
-            <strong>Casa roble abierto</strong>
-            <p>Integración de cocina cerrada al comedor principal con isla multifuncional.</p>
-            <button>Ver proyecto →</button>
-        </article>
-
-        <article>
-            <img src="img/optimizacion.avif" alt="" width="300" height="200">
-            <p>OPTIMIZACIÓN TOTAL · 58 M<sup>2</sup></p>
-            <strong>Apartamento Loft 84</strong>
-            <p>Redistribución inteligente con paneles corredizos y estudio oculto.</p>
-            <button>Ver proyecto →</button>
-        </article>
-
-        <article>
-            <img src="img/reforma.avif" alt="" width="300" height="200">
-            <p>REFORMA ESTRUCTURAL · 130 M<sup>2</sup></p>
-            <strong>Residencia Terracota</strong>
-            <p>Apertura de lucernarios, pisos en roble natural y biblioteca de piso a techo.</p>
-            <button>Ver proyecto →</button>
-        </article>
-
-        <article>
-            <img src="img/exterior.avif" alt="" width="300" height="200">
-            <p>EXTERIOR E INTERIOR · 110 M<sup>2</sup></p>
-            <strong>Villa Patio de Luz</strong>
-            <p>Conexión fluida entre el salón familiar y el jardín mediante pérgola bioclimática.</p>
-            <button>Ver proyecto →</button>
-        </article>
-    </section>
-
-    <section>
-        <h2>Soluciones de manejo espacial</h2>
-        <p>Estrategias de diseño interior aplicadas según las necesidades de cada habitación.</p>
-
-        <article>
-            <img src="img/manejoesp.avif" alt=""  width="300" height="200">
-            <p>Orden y Armonía</p>
-            <h3>Almacenamiento invisible</h3>
-            <p>Aprovechamos muros perimetrales y bajos de escalera con módulos continuos sin tiradores.</p>
-        </article>
-
-        <article>
-            <img src="img/amplitud.avif" alt="" width="300" height="200">
-            <p>Confort visual</p>
-            <h3>Amplitud e iluminación</h3>
-            <p>Multiplicamos la percepción de altura y claridad con espejos arquitectónicos y luz indirecta.</p>
-        </article>
-        <article>
-            <img src="img/hibridos.avif" alt="" width="300" height="200">
-            <p>Versatilidad</p>
-            <h3>Ambientes híbridos</h3>
-            <p>Diseñamos zonas capaces de adaptarse entre el trabajo en casa y el descanso familiar.</p>
-        </article>
-    </section>
-
-    <div>
-        <strong>Lo que dicen nuestros clientes</strong>
-        <p>"Kora Estudio nos permitió duplicar el almacenamiento de nuestro apartamento y ganar una cocina luminosa donde hoy compartimos todos los días en familia."</p>
-        <p>María Fernanda López · Reforma Casa Cedros</p>
-    </div>
-
-
-    <div>
-        <span class="material-symbols-outlined">bookmark_check</span>
-        <strong>¿Listo para rediseñar y transformar tu casa?</strong>
-        <p>Agenda hoy tu asesoria espacial y descubre todo el potencial que tiene tu vivienda.</p>
-        <button>Agendar asesoría</button>
-    </div>
-    
-    <footer>
-        <section>
-            <h2>Kora Estudio</h2>
-            <p>Especialistas en remodelación residencial, redistribución arquitectónica y asesoría personalizada en manejo de espacios interiores.</p>
-            <ul>
-                <li>Calle 85 # 14–28, Estudio 302 · Bogotá</li>
-                <li>+57 (601) 482 9100 · +57 315 840 2219</li>
-                <li>Lunes a Sábado: 8:30 a.m. – 6:00 p.m.</li>
-            </ul>
-        </section>
-        
-        <section>
-            <h3>EXPLORAR ESTUDIO</h3>
-            <ul>
-                <li>Inicio y propuesta</li>
-                <li>Asesoría de espacios</li>
-                <li>Nuestra metodología</li>
-                <li>Portafolio de obras</li>
-                <li>Experiencias reales</li>
-            </ul>
-
-            <h3>ESPECIALIDADES</h3>
-            <ul>
-                <li>Cocinas abiertas e islas</li>
-                <li>Carpintería arquitectónica</li>
-                <li>Optimización de apartamentos</li>
-            </ul>
-        </section>
-        <h3>CONTÁCTENOS</h3>
-        <p>Déjanos tus datos y el área que deseas renovar para enviarte una propuesta inicial.</p>
-
-        <input type="text" placeholder="Carlos Mendoza">
-        <input type="text" placeholder="carlos.hogar@gmail.com">
-         <input type="text" placeholder="Quiero una remodelacion de ...">
-
-         <button>enviar solicitud</button>
-
-
-        <section>
-
-        </section>
-        
     </footer>
+    </div>
 
+    <!-- WhatsApp flotante: usa el celular de tu footer. Cámbialo si es otro. -->
+    <a class="wa" href="https://wa.me/573158402219?text=Hola%20Kora%20Estudio%2C%20quiero%20una%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+        <span class="material-symbols-outlined">chat</span><span class="hidden sm:inline">Escríbenos</span>
+    </a>
 
+    <!-- MODAL DE PROYECTO -->
+    <dialog id="modal" class="modal" aria-labelledby="m-titulo">
+        <div>
+            <img id="m-img" class="w-full h-60 object-cover" src="" alt="" width="300" height="200">
+            <div class="p-6">
+                <p id="m-meta" class="eyebrow"></p>
+                <h3 id="m-titulo" class="mt-1 text-2xl font-bold"></h3>
+                <p id="m-desc" class="mt-3 text-suave"></p>
+                <div class="mt-5 flex flex-wrap gap-3">
+                    <a href="#contacto" id="m-cta" class="btn">Quiero algo así</a>
+                    <button type="button" id="m-cerrar" class="btn btn-blanco !text-tinta border border-tinta/20">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
+    <!-- =============== JAVASCRIPT ===============
+         Sección activa en el menú · contadores · modal de proyectos · validación del formulario. -->
+    <script>
+        const $ = (s, c = document) => c.querySelector(s);
+        const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+        // 1) SECCIÓN ACTIVA: marca el enlace del menú de la sección que estás viendo
+        const links = $$('.nav-link');
+        const obsNav = new IntersectionObserver(es => es.forEach(e => {
+            if (!e.isIntersecting) return;
+            links.forEach(l => l.removeAttribute('aria-current'));
+            const a = links.find(l => l.getAttribute('href') === '#' + e.target.id);
+            if (a) a.setAttribute('aria-current', 'true');
+        }), { rootMargin: '-45% 0px -50% 0px' });
+        links.forEach(l => { const s = $(l.getAttribute('href')); if (s) obsNav.observe(s); });
+
+        // 2) CONTADORES: cuentan de 0 al número cuando entran en pantalla (una sola vez)
+        const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const obsCont = new IntersectionObserver((es, o) => es.forEach(e => {
+            if (!e.isIntersecting) return;
+            const el = e.target, meta = +el.dataset.meta, pre = el.dataset.prefijo || '', suf = el.dataset.sufijo || '';
+            o.unobserve(el);
+            if (sinMovimiento) return;
+            const t0 = performance.now(), dur = 1400;
+            (function paso(t) {
+                const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+                el.textContent = pre + Math.round(meta * ease) + suf;
+                if (p < 1) requestAnimationFrame(paso);
+            })(t0);
+        }), { threshold: .6 });
+        $$('.contador').forEach(c => obsCont.observe(c));
+
+        // 3) MODAL: copia imagen, medidas, título y texto de la tarjeta al <dialog>
+        const dlg = $('#modal');
+        $$('[data-abrir]').forEach(b => b.addEventListener('click', () => {
+            const a = b.closest('article'), img = $('img', a);
+            $('#m-img').src = img.src; $('#m-img').alt = img.alt;
+            $('#m-meta').innerHTML = $('.p-meta', a).innerHTML;
+            $('#m-titulo').textContent = $('.p-titulo', a).textContent;
+            $('#m-desc').textContent = $('.p-desc', a).textContent;
+            dlg.showModal();                                   // Esc también lo cierra (nativo)
+        }));
+        $('#m-cerrar').addEventListener('click', () => dlg.close());
+        $('#m-cta').addEventListener('click', () => dlg.close());
+        dlg.addEventListener('click', e => {                   // clic fuera de la ventana = cerrar
+            const r = dlg.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+        });
+
+        // 4) FORMULARIO: valida nombre, correo y área; muestra qué falta
+        const form = $('#form-contacto'), msg = $('#form-msg');
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const campos = ['nombre', 'correo', 'area'].map(id => form.elements[id]);
+            campos.forEach(c => c.removeAttribute('aria-invalid'));
+            const vacio = campos.find(c => !c.value.trim()), correo = form.elements['correo'];
+            if (vacio) {
+                vacio.setAttribute('aria-invalid', 'true'); vacio.focus();
+                msg.textContent = 'Completa todos los campos para enviar tu solicitud.';
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value)) {
+                correo.setAttribute('aria-invalid', 'true'); correo.focus();
+                msg.textContent = 'Escribe un correo válido, por ejemplo nombre@correo.com.';
+            } else {
+                msg.textContent = 'Solicitud enviada. Te escribiremos pronto con una propuesta inicial.';
+                form.reset();
+            }
+        });
+    </script>
 </body>
 </html>
